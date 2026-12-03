@@ -1,0 +1,93 @@
+# Agent card
+
+Instructions for coding agents working in this repository. Read this first.
+[DEVELOPMENT.md](DEVELOPMENT.md) has the setup, build, branch, publishing and
+release steps; keep it in step when they change.
+
+## What this repository is
+
+An [RO-Crate](https://www.researchobject.org/ro-crate/) profile, made from the
+[MASP profile template](https://github.com/stain/ro-crate-masp-profile-template):
+a Markdown specification built with mkdocs and published on GitHub Pages, and
+a Profile Crate whose MASP rules are the single source for SHACL shapes,
+rules pages and validation.
+
+First find out which situation you are in:
+
+- **A new profile, not set up yet**: the folder `template-dev/` exists and
+  `git remote get-url origin` is not `stain/ro-crate-masp-profile-template`.
+  The repository was just created from the template. Set it up following
+  "Starting a new profile" in DEVELOPMENT.md, which includes replacing
+  README.md with `template-dev/README-profile.md` and then deleting
+  `template-dev/`. Ask the user for what the profile is about, its name,
+  authors (with ORCIDs), licence and IRI namespace, unless the task already
+  says; do not guess them. Then write the profile as asked; without other
+  instructions, make the minimal "hello world" draft described in
+  `.github/agents/setup-profile.agent.md`. You cannot enable GitHub Pages:
+  remind the user, in your reply or pull request, to enable it once under
+  *Settings → Pages → Source: GitHub Actions*.
+- **A profile**: no `template-dev/` folder. Work on the profile; the template
+  plan does not apply.
+- **The template itself**: the remote is
+  `stain/ro-crate-masp-profile-template`. See
+  [Maintaining the template](#maintaining-the-template).
+
+## Skills to load
+
+The skills of [ro-crate-skills](https://github.com/stain/ro-crate-skills) are
+in `.agents/skills/`, release v0.3.2 (Claude Code: install the plugin
+instead). Never edit them there; update them with the `gh skill install`
+command in DEVELOPMENT.md. Load them by task, before acting:
+
+| Task | Skill |
+|---|---|
+| Profile Crates, `conformsTo`, profile IRIs, `isProfileOf` | `ro-crate-profiles` |
+| MASP rules, `masp-validate`, `masp_to_shacl.py`, `generate-masp-docs` | `ro-crate-masp` |
+| Writing or editing `ro-crate-metadata.json` (examples, fixtures) | `ro-crate-create` |
+| Checking crates, reading validator output | `ro-crate-validator` |
+| What the RO-Crate specification requires or allows | `ro-crate-spec` |
+| Differences between RO-Crate 1.2 and 1.3 | `ro-crate-compatibility` |
+| Choosing tools, previews (`rochtml`), editors | `ro-crate-tools` |
+| Releases, DOIs, Zenodo deposits, Signposting | `ro-crate-publish`, `ro-crate-deposit` |
+| Fetching another crate or profile by its IRI | `ro-crate-retrieve` |
+| Workflow or run crates (examples about workflows) | `ro-crate-workflows` |
+
+Without skills, read the RO-Crate 1.3 specification and the
+[MASP profile documentation](https://github.com/Language-Research-Technology/ro-crate-masp)
+before changing rules.
+
+## Ground rules
+
+- The Profile Crate's MASP rules are the source. Never edit generated files
+  (SHACL, rules pages, previews, spreadsheets) by hand: change the rules and
+  regenerate.
+- After changing a Profile Crate or an example, run the checks in
+  DEVELOPMENT.md: markdownlint, `mkdocs build --strict`, `masp-validate` for
+  each example and fixture, and rocrate-validator with `ro-crate-1.3` and the
+  profile's SHACL. Report failures as they are; if a check could not run,
+  say so instead of reporting success.
+- Terms are version-less and never change meaning; deprecate, do not remove.
+- Check external facts before writing them: DOIs, standard versions, schema
+  `$id`s, licences, vocabulary terms. Do not invent identifiers, authors,
+  licences or versions; ask, or leave a clearly marked `TODO:`.
+- Pin tool versions; the MASP tools are prototypes (npm 0.1.0).
+- Licences: content written for a profile (specification, Profile Crate,
+  terms, examples) takes the profile's licence, Apache-2.0 unless its authors
+  chose another. The files listed in `NOTICE` keep their own licences: keep
+  their SPDX headers and the `NOTICE` entries.
+- `scripts/masp_to_shacl.py` is vendored from ro-crate-skills: report bugs
+  there, and keep the release noted in its header.
+
+## Maintaining the template
+
+Only in `stain/ro-crate-masp-profile-template`:
+
+- Read [template-dev/PLAN.md](template-dev/PLAN.md), which says what has been
+  decided and what to do next; record each decision in its Decisions section.
+- The template itself is CC0 1.0, apart from the files in `NOTICE`. Do not
+  copy text from elsewhere into it without checking it can be CC0.
+- Keep the root files (this card, DEVELOPMENT.md, docs/) written for someone
+  working on a profile; what is only about building the template goes in
+  `template-dev/`. The root README.md describes the template and is replaced
+  by `template-dev/README-profile.md` in a profile: keep the two in step.
+- Fix bugs in `scripts/masp_to_shacl.py` in ro-crate-skills too.
