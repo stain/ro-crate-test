@@ -1,7 +1,7 @@
-RO-Crate profile template
+Note taking Profile
 
-The template is dedicated to the public domain under CC0 1.0 (LICENSE),
-except for these files, which keep the licences of their sources:
+The profile is licensed under the Apache License 2.0 (LICENSE), except for
+these files, which keep the licences of their sources:
 
 - scripts/masp_to_shacl.py: Apache License 2.0 (LICENSES/Apache-2.0.txt).
   Copied from ro-crate-skills (https://github.com/stain/ro-crate-skills),
