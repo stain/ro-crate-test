@@ -1,0 +1,88 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "BioSample": "https://bioschemas.org/terms/BioSample"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Invalid fixture: a lab note without an author",
+      "description": "Example lab notes taken while extracting DNA from two pond water samples.",
+      "datePublished": "2026-12-03",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "conformsTo": {
+        "@id": "https://stain.github.io/ro-crate-test/0.1"
+      },
+      "hasPart": [
+        {
+          "@id": "notes/2026-12-01-dna-extraction.md"
+        }
+      ]
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Note taking Profile 0.1"
+    },
+    {
+      "@id": "https://spdx.org/licenses/Apache-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0"
+    },
+    {
+      "@id": "notes/2026-12-01-dna-extraction.md",
+      "@type": [
+        "File",
+        "NoteDigitalDocument"
+      ],
+      "name": "DNA extraction from the pond water samples",
+      "dateCreated": "2026-12-01",
+      "encodingFormat": "text/markdown",
+      "about": [
+        {
+          "@id": "#sample-pw-01"
+        },
+        {
+          "@id": "#sample-pw-02"
+        }
+      ]
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-9842-9718",
+      "@type": "Person",
+      "name": "Stian Soiland-Reyes"
+    },
+    {
+      "@id": "#sample-pw-01",
+      "@type": "BioSample",
+      "name": "PW-01",
+      "identifier": "PW-01",
+      "description": "Pond water, first sampling point."
+    },
+    {
+      "@id": "#sample-pw-02",
+      "@type": "BioSample",
+      "name": "PW-02",
+      "identifier": "PW-02",
+      "description": "Pond water, second sampling point."
+    }
+  ]
+}

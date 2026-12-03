@@ -1,0 +1,609 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "@vocab": "http://schema.org/",
+      "sh": "http://www.w3.org/ns/shacl#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "BioSample": "https://bioschemas.org/terms/BioSample"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "https://stain.github.io/ro-crate-test/0.1"
+      }
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test/0.1",
+      "@type": [
+        "Dataset",
+        "Profile"
+      ],
+      "name": "Note taking Profile",
+      "description": "An RO-Crate profile for lab notes taken while working with biological samples: each note is a file with an author and a date, and says which samples it is about.",
+      "version": "0.1",
+      "creativeWorkStatus": "Draft",
+      "datePublished": "2026-12-03",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "author": {
+        "@id": "https://orcid.org/0000-0001-9842-9718"
+      },
+      "url": {
+        "@id": "https://stain.github.io/ro-crate-test/"
+      },
+      "isProfileOf": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "conformsTo": {
+        "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile"
+      },
+      "hasResource": [
+        {
+          "@id": "#hasSpecification"
+        },
+        {
+          "@id": "#hasSpecializedSchema"
+        },
+        {
+          "@id": "#hasGuidance"
+        },
+        {
+          "@id": "#hasValidation"
+        },
+        {
+          "@id": "#hasConformanceIndicators"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.3",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate 1.3"
+    },
+    {
+      "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate MASP Profile"
+    },
+    {
+      "@id": "https://spdx.org/licenses/Apache-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0"
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-9842-9718",
+      "@type": "Person",
+      "name": "Stian Soiland-Reyes"
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test/",
+      "@type": "CreativeWork",
+      "name": "Note taking Profile specification",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "https://stain.github.io/ro-crate-test/profile/rules/",
+      "@type": "CreativeWork",
+      "name": "Note taking Profile: machine-actionable rules",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "shacl/note-taking/0.1/",
+      "@type": "Dataset",
+      "name": "SHACL shapes for rocrate-validator",
+      "description": "Generated from the MASP rules with scripts/masp_to_shacl.py; do not edit by hand.",
+      "hasPart": [
+        {
+          "@id": "shacl/note-taking/0.1/profile.ttl"
+        },
+        {
+          "@id": "shacl/note-taking/0.1/must/0_masp_rules.ttl"
+        }
+      ]
+    },
+    {
+      "@id": "shacl/note-taking/0.1/profile.ttl",
+      "@type": "File",
+      "name": "rocrate-validator profile",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "shacl/note-taking/0.1/must/0_masp_rules.ttl",
+      "@type": "File",
+      "name": "SHACL shapes generated from the MASP rules",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "#hasSpecification",
+      "@type": "ResourceDescriptor",
+      "name": "Specification",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+      },
+      "hasArtifact": {
+        "@id": "https://stain.github.io/ro-crate-test/"
+      }
+    },
+    {
+      "@id": "#hasGuidance",
+      "@type": "ResourceDescriptor",
+      "name": "Rules documentation",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/guidance"
+      },
+      "hasArtifact": {
+        "@id": "https://stain.github.io/ro-crate-test/profile/rules/"
+      }
+    },
+    {
+      "@id": "#hasValidation",
+      "@type": "ResourceDescriptor",
+      "name": "SHACL shapes",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/validation"
+      },
+      "hasArtifact": {
+        "@id": "shacl/note-taking/0.1/"
+      }
+    },
+    {
+      "@id": "#hasConformanceIndicators",
+      "@type": "ResourceDescriptor",
+      "hasRole": {
+        "@id": "https://w3id.org/ro/conformance-indicators"
+      },
+      "hasArtifact": {
+        "@id": "#indicators"
+      }
+    },
+    {
+      "@id": "#indicators",
+      "@type": "ItemList",
+      "name": "Supported conformsTo identifiers",
+      "itemListElement": [
+        {
+          "@id": "https://stain.github.io/ro-crate-test/0.1"
+        }
+      ]
+    },
+    {
+      "@id": "#hasSpecializedSchema",
+      "@type": "ResourceDescriptor",
+      "name": "Specialized Schema Terms",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/schema"
+      },
+      "hasPart": [
+        {
+          "@id": "#class_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_@id_MetadataDescriptor"
+        },
+        {
+          "@id": "#value_metadata_id"
+        },
+        {
+          "@id": "#prop_about_MetadataDescriptor"
+        },
+        {
+          "@id": "#class_Root"
+        },
+        {
+          "@id": "#prop_name_Root"
+        },
+        {
+          "@id": "#prop_description_Root"
+        },
+        {
+          "@id": "#prop_license_Root"
+        },
+        {
+          "@id": "#prop_datePublished_Root"
+        },
+        {
+          "@id": "#prop_conformsTo_Root"
+        },
+        {
+          "@id": "#value_profile_iri"
+        },
+        {
+          "@id": "#prop_hasPart_Root"
+        },
+        {
+          "@id": "#class_Note"
+        },
+        {
+          "@id": "#prop_name_Note"
+        },
+        {
+          "@id": "#prop_author_Note"
+        },
+        {
+          "@id": "#prop_dateCreated_Note"
+        },
+        {
+          "@id": "#prop_encodingFormat_Note"
+        },
+        {
+          "@id": "#prop_about_Note"
+        },
+        {
+          "@id": "#class_Person"
+        },
+        {
+          "@id": "#prop_name_Person"
+        },
+        {
+          "@id": "#class_BioSample"
+        },
+        {
+          "@id": "#prop_name_BioSample"
+        },
+        {
+          "@id": "#prop_identifier_BioSample"
+        },
+        {
+          "@id": "#prop_description_BioSample"
+        }
+      ]
+    },
+    {
+      "@id": "#class_MetadataDescriptor",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreativeWork",
+      "name": "RO-Crate Metadata Descriptor",
+      "rdfs:comment": "The ro-crate-metadata.json entity, used to find the root data entity.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreativeWork"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_@id_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "@id",
+      "rdfs:comment": "Always ro-crate-metadata.json.",
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#value_metadata_id"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#value_metadata_id",
+      "@type": "PropertyValue",
+      "name": "Metadata descriptor identifier",
+      "value": "ro-crate-metadata.json",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_about_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "rdfs:comment": "The root data entity.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#class_Root",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "name": "Root data entity",
+      "rdfs:comment": "The root data entity of a lab notes crate.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Dataset"
+      },
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_name_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "A name for the lab notes, such as the experiment or sampling occasion (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "rdfs:comment": "What the notes are about (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_license_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "license",
+      "rdfs:comment": "The licence of the crate, as a reference to a contextual entity (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/license"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_datePublished_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "datePublished",
+      "rdfs:comment": "When the crate was made (MUST, as in RO-Crate 1.3).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/datePublished"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Date"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_conformsTo_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "rdfs:comment": "MUST include the Note taking Profile identifier.",
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "#value_profile_iri"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#value_profile_iri",
+      "@type": "PropertyValue",
+      "name": "Note taking Profile identifier",
+      "value": {
+        "@id": "https://stain.github.io/ro-crate-test/0.1"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_hasPart_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasPart",
+      "rdfs:comment": "MUST include at least one lab note, a NoteDigitalDocument.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasPart"
+      },
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Note"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#class_Note",
+      "@type": "rdfs:Class",
+      "rdfs:label": "NoteDigitalDocument",
+      "name": "Lab note",
+      "rdfs:comment": "A lab note: a file in the crate with the type NoteDigitalDocument in addition to File.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/NoteDigitalDocument"
+      }
+    },
+    {
+      "@id": "#prop_name_Note",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "A title for the note (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "domainIncludes": {
+        "@id": "#class_Note"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_author_Note",
+      "@type": "rdf:Property",
+      "rdfs:label": "author",
+      "rdfs:comment": "Who took the note, a Person (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/author"
+      },
+      "domainIncludes": {
+        "@id": "#class_Note"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Person"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_dateCreated_Note",
+      "@type": "rdf:Property",
+      "rdfs:label": "dateCreated",
+      "rdfs:comment": "When the note was taken, as an ISO 8601 date or date and time (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/dateCreated"
+      },
+      "domainIncludes": {
+        "@id": "#class_Note"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Date"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_encodingFormat_Note",
+      "@type": "rdf:Property",
+      "rdfs:label": "encodingFormat",
+      "rdfs:comment": "The media type of the note file, such as text/markdown (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/encodingFormat"
+      },
+      "domainIncludes": {
+        "@id": "#class_Note"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_about_Note",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "rdfs:comment": "The biological samples the note is about, as BioSample entities (SHOULD).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "domainIncludes": {
+        "@id": "#class_Note"
+      },
+      "rangeIncludes": {
+        "@id": "#class_BioSample"
+      }
+    },
+    {
+      "@id": "#class_Person",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Person",
+      "name": "Person",
+      "rdfs:comment": "A person who took notes.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Person"
+      }
+    },
+    {
+      "@id": "#prop_name_Person",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "The person's name (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "domainIncludes": {
+        "@id": "#class_Person"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#class_BioSample",
+      "@type": "rdfs:Class",
+      "rdfs:label": "BioSample",
+      "name": "Biological sample",
+      "rdfs:comment": "A biological sample the notes are about. TODO: BioSample is a draft Bioschemas type; decide whether to require the Bioschemas BioSample profile.",
+      "prov:specializationOf": {
+        "@id": "https://bioschemas.org/terms/BioSample"
+      }
+    },
+    {
+      "@id": "#prop_name_BioSample",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "rdfs:comment": "A name or label for the sample (MUST).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "domainIncludes": {
+        "@id": "#class_BioSample"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_identifier_BioSample",
+      "@type": "rdf:Property",
+      "rdfs:label": "identifier",
+      "rdfs:comment": "A sample identifier, such as a lab or biobank identifier (SHOULD).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/identifier"
+      },
+      "domainIncludes": {
+        "@id": "#class_BioSample"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#prop_description_BioSample",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "rdfs:comment": "What the sample is, such as species, tissue and how it was collected (SHOULD).",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "domainIncludes": {
+        "@id": "#class_BioSample"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    }
+  ]
+}

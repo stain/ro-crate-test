@@ -1,4 +1,4 @@
-# TODO profile name and version: machine-actionable rules
+# Note taking Profile 0.1: machine-actionable rules
 
 These pages are generated from the [MASP](https://github.com/Language-Research-Technology/ro-crate-masp) rules in the profile's [Profile Crate](../ro-crate-metadata.json). The [profile specification](../index.html) is normative; the rules restate its requirements for validators, editors and this documentation.
 
@@ -14,7 +14,7 @@ These pages are generated from the [MASP](https://github.com/Language-Research-T
 npx --yes --package @crate-works/ro-crate-masp-validator@0.1.0 masp-validate crate/ro-crate-metadata.json profile/ro-crate-metadata.json
 ```
 
-The validator reports class counts only: an entity that fails its property rules is not counted, so a problem with an entity can appear as an error about the entity that should reference it. Use `--json` to see the property errors. For stricter checks, with a message for each entity that breaks a rule, use the SHACL shapes generated from these rules with [rocrate-validator](https://github.com/crs4/rocrate-validator): `rocrate-validator validate --extra-profiles-path shacl -p <token>-<version> crate/`.
+The validator reports class counts only: an entity that fails its property rules is not counted, so a problem with an entity can appear as an error about the entity that should reference it. Use `--json` to see the property errors. For stricter checks, with a message for each entity that breaks a rule, use the SHACL shapes generated from these rules with [rocrate-validator](https://github.com/crs4/rocrate-validator): `rocrate-validator validate --extra-profiles-path shacl -p note-taking-0.1 crate/`.
 
 ${rules.all}
 
